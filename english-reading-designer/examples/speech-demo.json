@@ -1,0 +1,257 @@
+{
+  "id": "speech-demo",
+  "revision": 1,
+  "title": "Small steps, lasting progress",
+  "unit": "Sample · Speech",
+  "genre": "Speech",
+  "source": {
+    "status": "original",
+    "label": "Original sample for testing; not Yilin Reading."
+  },
+  "objectives": [
+    "Identify the speech structure.",
+    "Recognize a sentence pattern.",
+    "Create a short encouraging speech."
+  ],
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Welcome to our school. Today, I want to share a simple idea about progress."
+    },
+    {
+      "id": "p2",
+      "text": "Small steps make a difference. A useful plan gives us direction. We can learn from mistakes and become more confident."
+    },
+    {
+      "id": "p3",
+      "text": "Try a new task, ask a question and help a classmate. These actions build a stronger community."
+    },
+    {
+      "id": "p4",
+      "text": "Let us begin today. Our future is full of possibilities."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "intro",
+      "module": "warmup",
+      "kind": "open",
+      "prompt": "What helps you make progress?",
+      "hint": "Think of a small action.",
+      "explanation": "从具体行动出发。",
+      "rubric": [
+        "Name one action."
+      ]
+    },
+    {
+      "id": "map-main",
+      "module": "read",
+      "kind": "choice",
+      "prompt": "What is the main idea?",
+      "hint": "Read the opening and ending.",
+      "explanation": "演讲强调日常小行动。",
+      "options": [
+        "Small actions support progress.",
+        "Progress is impossible."
+      ],
+      "answer": "Small actions support progress."
+    },
+    {
+      "id": "map-structure",
+      "module": "discourse",
+      "kind": "match",
+      "prompt": "Find the paragraphs for each part.",
+      "hint": "Read for the purpose of each paragraph.",
+      "explanation": "开头引出主题，中间提出建议，结尾号召行动。",
+      "style": "paragraphs",
+      "definitions": [
+        "Introduce the topic.",
+        "Develop the idea with advice.",
+        "Encourage the audience to act."
+      ],
+      "pairs": [
+        {
+          "left": "Opening",
+          "right": "Paragraph 1"
+        },
+        {
+          "left": "Development",
+          "right": "Paragraphs 2–3"
+        },
+        {
+          "left": "Closing",
+          "right": "Paragraph 4"
+        }
+      ]
+    },
+    {
+      "id": "gap-a",
+      "module": "cloze",
+      "kind": "cloze",
+      "prompt": "Complete the gaps.",
+      "hint": "Use the adjective form.",
+      "explanation": "confidence → confident（自信的）。",
+      "category": "vocabulary",
+      "paragraph": "p2",
+      "anchor": "become more confident",
+      "target": "confident",
+      "answers": [
+        "confident"
+      ],
+      "gapLabel": "Adjective · confidence"
+    },
+    {
+      "id": "gap-b",
+      "module": "cloze",
+      "kind": "cloze",
+      "prompt": "Complete the gaps.",
+      "hint": "Refer to the speaker and audience.",
+      "explanation": "Our 指说话人与听众共同的未来。",
+      "category": "reference",
+      "paragraph": "p4",
+      "anchor": "Our future",
+      "target": "Our",
+      "answers": [
+        "Our"
+      ],
+      "gapLabel": "Pronoun"
+    },
+    {
+      "id": "link",
+      "module": "grammar",
+      "kind": "evidence",
+      "prompt": "What does “These actions” refer to?",
+      "hint": "Look at the preceding sentence.",
+      "explanation": "these actions 指前面列举的行动。",
+      "candidates": [
+        {
+          "id": "a",
+          "paragraph": "p3",
+          "quote": "Try a new task, ask a question and help a classmate."
+        },
+        {
+          "id": "b",
+          "paragraph": "p4",
+          "quote": "Let us begin today."
+        }
+      ],
+      "answer": "a",
+      "locate": [
+        "p3"
+      ]
+    },
+    {
+      "id": "pattern",
+      "module": "grammar",
+      "kind": "match",
+      "prompt": "Match the sentence to its pattern.",
+      "hint": "Identify subject, verb and complement.",
+      "explanation": "give 接双宾语；is 后为表语。",
+      "pairs": [
+        {
+          "left": "A useful plan gives us direction.",
+          "right": "S + V + IO + DO"
+        },
+        {
+          "left": "Our future is full of possibilities.",
+          "right": "S + V + P"
+        }
+      ]
+    },
+    {
+      "id": "speech-output",
+      "module": "think",
+      "kind": "open",
+      "prompt": "Write a short encouraging speech.",
+      "hint": "Give advice and a call to action.",
+      "explanation": "参考：Take a small step today. Learn from it and keep going.",
+      "rubric": [
+        "Give practical advice.",
+        "Include a call to action."
+      ]
+    },
+    {
+      "id": "sentence-output",
+      "module": "think",
+      "kind": "open",
+      "prompt": "Write a sentence using S + V + P.",
+      "hint": "Describe your school life.",
+      "explanation": "Example: My school life is exciting. exciting 为表语。",
+      "rubric": [
+        "Use the target pattern.",
+        "Express a clear idea."
+      ]
+    }
+  ],
+  "presentation": {
+    "brand": "Speech Lab",
+    "source": "Original practice passage · Not a textbook text",
+    "masthead": "Speech",
+    "stages": [
+      [
+        {
+          "label": "Predict",
+          "tasks": [
+            "intro"
+          ]
+        }
+      ],
+      [
+        {
+          "label": "Main idea",
+          "tasks": [
+            "map-main"
+          ]
+        },
+        {
+          "label": "Structure",
+          "tasks": [
+            "map-structure"
+          ]
+        }
+      ],
+      [
+        {
+          "label": "Cloze",
+          "tasks": [
+            "gap-a",
+            "gap-b"
+          ]
+        },
+        {
+          "label": "Cohesion",
+          "tasks": [
+            "link"
+          ]
+        },
+        {
+          "label": "Grammar",
+          "tasks": [
+            "pattern"
+          ]
+        }
+      ],
+      [
+        {
+          "label": "Speech",
+          "tasks": [
+            "speech-output"
+          ]
+        },
+        {
+          "label": "Sentence pattern",
+          "tasks": [
+            "sentence-output"
+          ]
+        }
+      ]
+    ],
+    "minutes": [
+      4,
+      13,
+      15,
+      9,
+      4
+    ]
+  }
+}

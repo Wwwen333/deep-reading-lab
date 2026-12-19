@@ -1,0 +1,440 @@
+{
+  "id": "forum-demo",
+  "revision": 2,
+  "title": "A message misunderstood",
+  "unit": "Sample lesson · Unit 3-inspired",
+  "genre": "Forum exchange",
+  "source": {
+    "status": "original",
+    "label": "Original practice text created for this Skill demonstration. Not a Yilin textbook passage."
+  },
+  "objectives": [
+    "Sequence events and compare different perspectives.",
+    "Identify relative pronouns and trace references in context.",
+    "Use evidence and target language in a reasoned forum reply."
+  ],
+  "paragraphs": [
+    {
+      "id": "p1",
+      "speaker": "Mia · Original post",
+      "text": "Last Friday, I waited for Leo, a friend who usually walks home with me. He sent a message saying that he had to leave early. Later, another classmate said she had seen him at the library."
+    },
+    {
+      "id": "p2",
+      "speaker": "Mia · Original post",
+      "text": "I felt hurt. However, I did not know why Leo was there. I wanted to talk to him, but I was afraid of making things worse."
+    },
+    {
+      "id": "p3",
+      "speaker": "Nora · Reply",
+      "text": "Try to see things from his point of view. A friend whom you trust deserves a chance to explain. Have an honest conversation before you make a decision."
+    },
+    {
+      "id": "p4",
+      "speaker": "Sam · Reply",
+      "text": "I agree that a conversation may help. Yet a friendship needs respect on both sides. If this situation happens again, explain how you feel and think about what you need."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "warm1",
+      "module": "warmup",
+      "kind": "open",
+      "prompt": "What would you do if a friend changed a plan without explaining?",
+      "hint": "Think of two possible reasons for the change.",
+      "explanation": "There may be more than one explanation. Listen before judging.",
+      "rubric": [
+        "Suggest a reasonable response.",
+        "Consider another perspective."
+      ]
+    },
+    {
+      "id": "read1",
+      "module": "read",
+      "kind": "choice",
+      "prompt": "What is the main problem in the exchange?",
+      "hint": "Read Mia’s two paragraphs as a whole.",
+      "explanation": "Mia feels hurt because Leo changed their plan, but she does not know the full story. 请结合上下文理解语言形式与语篇意义。",
+      "options": [
+        "Mia wants to change schools.",
+        "Mia is unsure how to respond to a friend.",
+        "Mia has lost her library book."
+      ],
+      "answer": "Mia is unsure how to respond to a friend.",
+      "evidence": [
+        "p1",
+        "p2"
+      ]
+    },
+    {
+      "id": "read2",
+      "module": "read",
+      "kind": "evidence",
+      "prompt": "Select the text that shows Mia is uncertain about Leo’s reason.",
+      "hint": "Look for a statement of uncertainty.",
+      "explanation": "Mia explicitly says she does not know why he was there. 请结合上下文理解语言形式与语篇意义。",
+      "candidates": [
+        {
+          "id": "a",
+          "paragraph": "p1",
+          "quote": "He sent a message saying that he had to leave early."
+        },
+        {
+          "id": "b",
+          "paragraph": "p2",
+          "quote": "I did not know why Leo was there."
+        },
+        {
+          "id": "c",
+          "paragraph": "p3",
+          "quote": "Have an honest conversation before you make a decision."
+        }
+      ],
+      "answer": "b",
+      "locate": [
+        "p1"
+      ]
+    },
+    {
+      "id": "disc1",
+      "module": "discourse",
+      "kind": "order",
+      "prompt": "Put Mia’s reported events in order.",
+      "hint": "Follow the time markers in her post.",
+      "explanation": "The message came before the report about the library and Mia’s later reflection. 请结合上下文理解语言形式与语篇意义。",
+      "items": [
+        "Mia heard that Leo was at the library.",
+        "Leo sent a message.",
+        "Mia felt hurt and considered talking to Leo.",
+        "Mia waited for Leo."
+      ],
+      "answer": [
+        "Mia waited for Leo.",
+        "Leo sent a message.",
+        "Mia heard that Leo was at the library.",
+        "Mia felt hurt and considered talking to Leo."
+      ],
+      "evidence": [
+        "p1",
+        "p2"
+      ]
+    },
+    {
+      "id": "disc2",
+      "module": "discourse",
+      "kind": "match",
+      "prompt": "Match the speakers to their main contribution.",
+      "hint": "Notice the names and the difference between a post and a reply.",
+      "explanation": "Mia reports a problem; Nora encourages listening; Sam adds the importance of mutual respect. 请结合上下文理解语言形式与语篇意义。",
+      "pairs": [
+        {
+          "left": "Mia",
+          "right": "Reports the problem"
+        },
+        {
+          "left": "Nora",
+          "right": "Suggests listening first"
+        },
+        {
+          "left": "Sam",
+          "right": "Emphasizes mutual respect"
+        }
+      ],
+      "evidence": [
+        "p1",
+        "p3",
+        "p4"
+      ]
+    },
+    {
+      "id": "cloze1",
+      "module": "cloze",
+      "kind": "cloze",
+      "prompt": "Complete the relative clause with one word.",
+      "hint": "The clause describes a person; the missing word is its subject.",
+      "explanation": "Who or that introduces a defining relative clause and connects Leo with his usual action. 请结合上下文理解语言形式与语篇意义。",
+      "category": "grammar",
+      "paragraph": "p1",
+      "anchor": "a friend who usually walks home with me",
+      "target": "who",
+      "answers": [
+        "who",
+        "that"
+      ],
+      "gapLabel": "Relative word"
+    },
+    {
+      "id": "cloze2",
+      "module": "cloze",
+      "kind": "cloze",
+      "prompt": "Complete the relative clause with one word.",
+      "hint": "The missing word is the object of trust.",
+      "explanation": "Whom, who and that are possible; omission is also grammatical but this task requires one word. The clause explains why trust matters. 请结合上下文理解语言形式与语篇意义。",
+      "category": "grammar",
+      "paragraph": "p3",
+      "anchor": "A friend whom you trust",
+      "target": "whom",
+      "answers": [
+        "whom",
+        "who",
+        "that"
+      ],
+      "gapLabel": "Relative word"
+    },
+    {
+      "id": "cloze3",
+      "module": "cloze",
+      "kind": "cloze",
+      "prompt": "Restore the pronoun that refers to Leo.",
+      "hint": "Find the person who sent the message.",
+      "explanation": "He refers to Leo. It maintains the connection between the two sentences. 请结合上下文理解语言形式与语篇意义。",
+      "category": "reference",
+      "paragraph": "p1",
+      "anchor": "He sent a message",
+      "target": "He",
+      "answers": [
+        "He"
+      ],
+      "gapLabel": "Pronoun"
+    },
+    {
+      "id": "cloze4",
+      "module": "cloze",
+      "kind": "cloze",
+      "prompt": "Complete the phrase showing another perspective.",
+      "hint": "The expression contains a noun related to seeing.",
+      "explanation": "Point of view means a perspective. Nora encourages Mia to consider Leo’s perspective. 请结合上下文理解语言形式与语篇意义。",
+      "category": "vocabulary",
+      "paragraph": "p3",
+      "anchor": "point of view",
+      "target": "view",
+      "answers": [
+        "view"
+      ],
+      "gapLabel": "Noun · 观点"
+    },
+    {
+      "id": "gram1",
+      "module": "grammar",
+      "kind": "evidence",
+      "prompt": "In Mia’s post, what does “He” in the second sentence refer to? Select the exact referent.",
+      "hint": "Identify the person mentioned before the pronoun.",
+      "explanation": "He refers to Leo, not the other classmate or Nora. 请结合上下文理解语言形式与语篇意义。",
+      "candidates": [
+        {
+          "id": "a",
+          "paragraph": "p1",
+          "quote": "Leo"
+        },
+        {
+          "id": "b",
+          "paragraph": "p1",
+          "quote": "another classmate"
+        },
+        {
+          "id": "c",
+          "paragraph": "p3",
+          "quote": "A friend whom you trust"
+        }
+      ],
+      "answer": "a",
+      "locate": [
+        "p1"
+      ]
+    },
+    {
+      "id": "gram2",
+      "module": "grammar",
+      "kind": "match",
+      "prompt": "Match each relative clause to the function of its relative pronoun.",
+      "hint": "Try identifying the subject and verb within each clause.",
+      "explanation": "Who is the subject of walks; whom is the object of trust. 请结合上下文理解语言形式与语篇意义。",
+      "pairs": [
+        {
+          "left": "who usually walks home with me",
+          "right": "Subject"
+        },
+        {
+          "left": "whom you trust",
+          "right": "Object"
+        }
+      ],
+      "evidence": [
+        "p1",
+        "p3"
+      ]
+    },
+    {
+      "id": "gram3",
+      "module": "grammar",
+      "kind": "choice",
+      "prompt": "Why is “that” in “I agree that a conversation may help” not a relative pronoun?",
+      "hint": "Ask whether it modifies a noun or introduces the content of an idea.",
+      "explanation": "It introduces the content of what Sam agrees with; it does not modify an antecedent. 请结合上下文理解语言形式与语篇意义。",
+      "options": [
+        "It introduces a content clause.",
+        "It refers back to a friend.",
+        "It replaces the subject of the clause."
+      ],
+      "answer": "It introduces a content clause.",
+      "evidence": [
+        "p4"
+      ]
+    },
+    {
+      "id": "voc1",
+      "module": "vocabulary",
+      "kind": "match",
+      "prompt": "Match the expressions with their meanings in context.",
+      "hint": "Read the sentence around each expression.",
+      "explanation": "These expressions connect the social situation with possible solutions. 请结合上下文理解语言形式与语篇意义。",
+      "pairs": [
+        {
+          "left": "point of view",
+          "right": "perspective"
+        },
+        {
+          "left": "make a decision",
+          "right": "choose what to do"
+        },
+        {
+          "left": "on both sides",
+          "right": "from both people"
+        }
+      ],
+      "evidence": [
+        "p3",
+        "p4"
+      ]
+    },
+    {
+      "id": "think1",
+      "module": "think",
+      "kind": "open",
+      "prompt": "Write a short forum reply to Mia. Use a relative clause and one piece of evidence. Explain why your advice is fair.",
+      "hint": "Start with what Mia knows and what she does not know.",
+      "explanation": "Review your advice using the criteria. Different reasonable views are welcome.",
+      "rubric": [
+        "Give relevant, respectful advice.",
+        "Use evidence and distinguish uncertainty from fact.",
+        "Use a relative clause accurately.",
+        "Express the idea clearly."
+      ],
+      "evidence": [
+        "p1",
+        "p2",
+        "p3",
+        "p4"
+      ]
+    },
+    {
+      "id": "think2",
+      "module": "think",
+      "kind": "open",
+      "prompt": "Describe a friend who listens well.",
+      "hint": "Use a relative pronoun.",
+      "explanation": "Example: A friend who listens carefully helps others feel understood. who 作从句主语。",
+      "rubric": [
+        "Use a defining relative clause.",
+        "Give a clear and respectful example."
+      ]
+    }
+  ],
+  "presentation": {
+    "brand": "Friendship Forum",
+    "source": "Original practice passage · Not a textbook text",
+    "masthead": "Forum exchange",
+    "stages": [
+      [
+        {
+          "label": "Predict",
+          "tasks": [
+            "warm1"
+          ]
+        }
+      ],
+      [
+        {
+          "label": "Main idea",
+          "tasks": [
+            "read1"
+          ]
+        },
+        {
+          "label": "Evidence",
+          "tasks": [
+            "read2"
+          ]
+        },
+        {
+          "label": "Timeline",
+          "tasks": [
+            "disc1"
+          ]
+        },
+        {
+          "label": "Perspectives",
+          "tasks": [
+            "disc2"
+          ]
+        }
+      ],
+      [
+        {
+          "label": "Cloze",
+          "tasks": [
+            "cloze1",
+            "cloze2",
+            "cloze3",
+            "cloze4"
+          ]
+        },
+        {
+          "label": "Cohesion",
+          "tasks": [
+            "gram1"
+          ]
+        },
+        {
+          "label": "Grammar",
+          "tasks": [
+            "gram2"
+          ]
+        },
+        {
+          "label": "Clause contrast",
+          "tasks": [
+            "gram3"
+          ]
+        },
+        {
+          "label": "Vocabulary",
+          "tasks": [
+            "voc1"
+          ]
+        }
+      ],
+      [
+        {
+          "label": "Forum reply",
+          "tasks": [
+            "think1"
+          ]
+        },
+        {
+          "label": "Language transfer",
+          "tasks": [
+            "think2"
+          ]
+        }
+      ]
+    ],
+    "minutes": [
+      4,
+      13,
+      15,
+      9,
+      4
+    ]
+  }
+}

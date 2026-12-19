@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deep Reading Lab</title>
+<style>
+:root{--blue:#1a73e8;--dark:#1956a0;--ink:#253a50;--muted:#61758a;--bg:#eaf4fc;--line:#d8e5f1;--card:#fff;--soft:#f3f8fd;--green:#24754e;--red:#a34b38;--radius:13px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Segoe UI","Helvetica Neue",Arial,sans-serif}button,input,textarea,select{font:inherit;color:inherit}button,select{cursor:pointer}button{border:1px solid var(--line);border-radius:8px;background:white;padding:8px 14px;line-height:1.4;transition:background .12s}button:hover{background:#eef6ff}button:disabled{cursor:default;opacity:.45}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #79b3fa;outline-offset:3px}.primary{background:var(--blue);border-color:var(--blue);color:white;font-weight:600}.primary:hover{background:#155fc0}.small{font-size:13px;color:var(--muted)}.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--dark)}.hidden{display:none!important}h1,h2,h3,p{margin:0}header{background:#fff;border-bottom:1px solid var(--line)}.top{max-width:1510px;margin:auto;padding:15px clamp(16px,3vw,40px);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.brand{display:flex;gap:12px;align-items:center}.mark{width:43px;height:43px;background:var(--blue);color:white;border-radius:11px;display:grid;place-items:center;flex-shrink:0}.brand h1{font-size:19px;letter-spacing:-.025em;line-height:1.3}.brand .small{font-size:12px}.topprogress{width:180px;max-width:100%}.bar{height:6px;background:#dceaf8;border-radius:99px;overflow:hidden;margin-top:5px}.bar>span{display:block;background:var(--blue);height:100%;width:0%;transition:width .18s}.shell{max-width:1510px;margin:auto;padding:21px clamp(12px,3vw,40px) 25px}.titleline{display:flex;align-items:end;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:17px}.titleline h2{font-size:clamp(25px,3vw,34px);line-height:1.2;letter-spacing:-.045em;margin:4px 0}.time{font-size:12px;color:var(--dark);border:1px solid #c7dff5;background:#f5faff;border-radius:20px;padding:5px 12px;white-space:nowrap}.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:0 0 19px}.step{display:flex;align-items:center;gap:9px;text-align:left;min-width:0;background:#f9fcff;border-color:#d6e5f5;padding:10px 11px}.step .num{width:27px;height:27px;border-radius:8px;background:#e4effd;color:#2159a0;font-size:12px;font-weight:700;display:grid;place-items:center;flex-shrink:0}.step .stitle{font-size:14px;font-weight:600;display:block}.step .mins{font-size:11px;color:var(--muted);display:block}.step[aria-current=step]{background:#e0efff;border-color:#8bbbf4}.step[aria-current=step] .num{background:var(--blue);color:#fff}.workspace{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:18px;align-items:start}.panel{min-width:0;border:1px solid var(--line);background:var(--card);border-radius:var(--radius);box-shadow:0 4px 16px #376da00a;overflow:hidden}.panelhead{padding:12px 19px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.panelhead h3{font-size:14px;font-weight:700}.reader-tools{display:flex;gap:5px;align-items:center}.reader-tools button{font-size:12px;padding:5px 9px}.reader-tools button[aria-pressed=true]{background:#e6f0ff;border-color:#9cbff0;color:var(--dark)}.reading{max-height:68vh;min-height:260px;overflow:auto;overscroll-behavior:contain;padding:24px 24px 18px;scrollbar-width:thin;font-size:var(--reading-size,17px);line-height:1.88}.paperhead{padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:19px}.paperhead h3{font-size:1.55em;letter-spacing:-.025em;line-height:1.25;color:#244569;margin:5px 0}.paperhead .small{font-size:12px}.para{padding:8px 9px;margin:0 0 14px;border-radius:7px;border-left:3px solid transparent}.para:last-child{margin-bottom:0}.para.linked{background:#eaf4ff;border-left-color:var(--blue)}.pid{font-size:10px;color:#748ba2;font-weight:700;margin-right:8px;vertical-align:baseline;letter-spacing:.04em}.predictbox{background:var(--soft);border:1px solid var(--line);padding:20px;border-radius:10px;line-height:1.6}.predictbox p{margin-top:10px}.task{padding:22px 22px 17px;min-height:235px}.stagelead{font-size:13px;color:var(--muted);margin:0 0 13px}.question{font-size:clamp(19px,2.3vw,24px);font-weight:650;line-height:1.35;letter-spacing:-.02em;margin:8px 0 16px}.subnav{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:18px}.subnav button{font-size:12px;padding:6px 9px}.subnav button[aria-current=step]{background:#e5f0ff;border-color:#93bcf3;color:var(--dark);font-weight:700}.modebar{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 13px}.modebar button{font-size:12px;border-radius:20px;padding:6px 11px}.modebar button[aria-pressed=true]{background:#e3efff;color:var(--dark);border-color:#86b8f5;font-weight:700}.option{display:flex;gap:11px;align-items:flex-start;cursor:pointer;border:1px solid var(--line);padding:12px;border-radius:8px;margin:8px 0}.option:has(input:checked){background:#edf5ff;border-color:#92bdf5}.option input{margin-top:6px;accent-color:var(--blue)}.gapwrap{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;max-width:100%;margin:3px 4px;line-height:1.1;gap:2px}.glabel{font:600 10px/1.4 "Segoe UI",Arial,sans-serif;color:#516d91;white-space:nowrap}.gap{font:600 .94em/1.25 "Segoe UI",Arial,sans-serif;width:8.5em;max-width:100%;min-width:68px;padding:5px 5px;border:1px solid #b7d2ef;border-bottom:2px solid #5b9ce7;border-radius:5px;background:#f1f7ff;text-align:center}.gap:focus{background:white}.gap.good{background:#edf7ee;border-color:#75b58d}.gap.bad{background:#fff1ed;border-color:#d39a8a}.gaprow{display:grid;grid-template-columns:29px minmax(0,1fr) auto;align-items:center;gap:8px;border-bottom:1px solid #e7eef6;padding:9px 0}.gaprow:last-child{border-bottom:0}.gapnumber{background:#e9f2ff;border:0;width:29px;height:29px;padding:0;color:#245b9d;font-size:12px;font-weight:700}.gaprow .gtype{font-size:13px;font-weight:600}.gaprow .where{font-size:11px;color:var(--muted)}.gaprow .status{font-size:11px;color:var(--muted);white-space:nowrap}.gaprow .status.good{color:var(--green)}.gaprow .status.bad{color:var(--red)}.gaprow .status button{padding:3px 8px;font-size:11px}.gapdetail{grid-column:2/-1;background:#f4f8fd;padding:9px 11px;border-radius:7px;font-size:13px;line-height:1.7;overflow-wrap:anywhere}.gapdetail p{margin-top:4px}.gapdetail strong{color:var(--dark)}.candidate{display:inline;padding:1px 3px;font:inherit;border-radius:4px;border:1px solid #adcdf1;background:#e9f3ff;line-height:inherit}.candidate.selected{background:#d1e8ff;border:2px solid #4a8dd9}.feedback,.hint{margin-top:12px;padding:12px 14px;border-radius:9px;background:#eff5fc;font-size:14px;line-height:1.72}.feedback.good{background:#e9f6ee;color:#205b3c}.feedback.bad{background:#fff0e9;color:#93452e}.feedback strong{display:block;margin-bottom:3px}.feedback .answerline{font-weight:600}.controls{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:17px}.controls .spacer{flex:1}.footercontrols{margin-top:18px;padding:15px 0 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px}.footercontrols button{font-size:13px}.pyramid{display:flex;flex-direction:column;align-items:center;gap:8px;margin:15px 0}.pyr{display:flex;flex-direction:column;gap:6px;text-align:center;border:1px solid #c7dcf3;border-radius:9px;padding:11px 10px}.pyr:nth-child(1){width:100%;background:#cfe5ff;border-color:#a9cef9}.pyr:nth-child(2){width:87%;background:#e3f0ff}.pyr:nth-child(3){width:74%;background:#f2f7fe}.pyr strong{font-size:17px;color:#1959a1}.pyr small{font-size:12px;line-height:1.4}.pyr select{margin:auto;width:min(100%,230px);background:white;border:1px solid #b4cce6;border-radius:6px;padding:6px;font-size:13px}.pyr .locate{margin:auto;padding:4px 9px;font-size:11px;color:var(--dark)}.fivews,.matchbox{display:grid;gap:9px;margin-top:12px}.mrow{display:grid;grid-template-columns:minmax(100px,.8fr) minmax(0,1.3fr);gap:10px;align-items:center;background:var(--soft);border:1px solid #e4edf7;padding:9px 10px;border-radius:8px}.mrow b{font-size:14px}.mrow select{width:100%;min-width:0;padding:8px 5px;border:1px solid #c7d8ec;border-radius:5px;background:white;font-size:13px}.draft{width:100%;min-height:92px;padding:12px;border:1px solid #c9d9ec;border-radius:8px;background:#fbfdff;resize:vertical}.facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}.fact{padding:9px 11px;background:var(--soft);border:1px solid #e1ebf6;border-radius:8px;font-size:14px}.fact b{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--dark)}.fact:last-child{grid-column:1/-1}.rubric{padding-left:20px;font-size:13px;color:var(--muted);margin:8px 0 0}.note{font-size:13px;color:var(--muted);line-height:1.55;margin:9px 0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.stat{background:var(--soft);border-radius:9px;padding:12px 9px;min-width:0}.stat b{display:block;font-size:25px;color:var(--dark);letter-spacing:-.04em;line-height:1.2}.stat span{font-size:11px;color:var(--muted)}.reviewrow{display:flex;gap:10px;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:10px 0;font-size:13px}.reviewrow button{font-size:12px}.reviewrow:last-child{border-bottom:0}footer{margin-top:17px;font-size:11px;color:var(--muted);display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}
+@media(max-width:850px){.workspace{grid-template-columns:1fr}.reading{max-height:50vh;min-height:160px;padding:17px}.task{padding:18px}.steps{grid-template-columns:repeat(5,minmax(116px,1fr));overflow:auto;padding-bottom:4px}.step{padding:8px}.step .stitle{font-size:12px}.step .mins{font-size:10px}.step .num{width:22px;height:22px}.titleline h2{font-size:25px}.pyr:nth-child(3){width:85%}}@media(max-width:450px){.top{padding:12px}.brand h1{font-size:17px}.topprogress{width:100%}.reading{padding:13px}.panelhead{padding:10px 13px}.task{padding:15px}.stats{grid-template-columns:1fr 1fr}.mrow{grid-template-columns:1fr}.gapdetail{grid-column:1/-1}.fact{font-size:13px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* v1.2: independent structure reconstruction, visible solutions and richer context. */
+body,.gap,.glabel{font-family:"Segoe UI","Helvetica Neue",Arial,"Noto Sans","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+.structure-sheet{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:15px 0}
+.structure-row{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(100px,.75fr);align-items:center;gap:14px;padding:15px 12px;border-bottom:1px solid var(--line);background:#fff}
+.structure-row:last-child{border-bottom:0}.structure-row b{display:block;color:var(--dark);font-size:16px;line-height:1.35;margin-bottom:5px}
+.structure-row small{display:block;color:var(--muted);font-size:13px;line-height:1.5}.structure-entry{min-width:0}
+.structure-entry input{width:100%;min-width:0;padding:8px 9px;border:1px solid #bfd4eb;border-radius:6px;background:#f7fbff;font-size:14px}
+.structure-entry input:focus{background:#fff}.structure-entry button{border:0;padding:3px 0;color:var(--dark);background:transparent;font-size:11px;margin-top:3px}
+.solution{background:#f2f7fe;border:1px solid #d6e5f7;border-left:3px solid #679fe3;border-radius:7px;padding:12px 14px;margin-top:12px;font-size:14px;line-height:1.75;overflow-wrap:anywhere}
+.solution strong{display:block;color:var(--dark);margin-bottom:5px}.solution p+p{margin-top:6px}
+.gaprow{grid-template-columns:29px minmax(0,1fr) auto;align-items:start}
+.gaprow .status{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;max-width:136px}
+.gaprow .status button{padding:4px 7px;background:#fff}.gaprow .status button[aria-expanded=true]{background:#e5effe;color:var(--dark)}
+.gaprow .status-text{display:block;font-size:11px;line-height:1.35;margin-top:4px;color:var(--muted)}
+.gaprow .status-text.good{color:var(--green)}.gaprow .status-text.bad{color:var(--red)}
+.gapdetail.answer{border-left:3px solid #8db5eb}.glabel{color:#42658a;font-size:11px}.gap{width:9em}
+.scenario{border:1px solid var(--line);background:var(--soft);border-radius:9px;padding:14px;margin:10px 0 15px;font-size:14px;line-height:1.65}
+.scenario b{display:block;color:var(--dark);margin-bottom:5px}
+@media(max-width:450px){.structure-row{grid-template-columns:1fr;gap:8px}.structure-entry{display:flex;gap:10px;align-items:center}.structure-entry input{max-width:150px}.gaprow .status{max-width:108px}.gaprow .status button{padding:3px 5px}.glabel{font-size:10px}}
+
+.solution p{white-space:pre-line}.draft{min-height:150px}
+.text-highlight{background:#dcecff;color:#184e91;border-radius:3px;padding:1px 2px;font-weight:650;box-decoration-break:clone;-webkit-box-decoration-break:clone}.locate-expression{display:block;border:0;background:transparent;color:var(--dark);padding:3px 0;font-size:11px;margin-top:3px;text-align:left}
+
+.platform-nav{max-width:1510px;margin:auto;padding:9px clamp(12px,3vw,40px);display:flex;gap:8px;flex-wrap:wrap}
+.platform-nav button[aria-current=page]{background:#dcecff;border-color:#9cc4f0;color:var(--dark);font-weight:650}
+.hero{background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(20px,4vw,42px);margin-bottom:22px}
+.hero h2{font-size:clamp(29px,4vw,45px);line-height:1.15;letter-spacing:-.035em;margin:10px 0}
+.hero p{max-width:780px;margin:10px 0;color:var(--muted)}
+.unit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.unit-card,.platform-card{border:1px solid var(--line);background:white;border-radius:13px;padding:22px;min-width:0}
+.unit-card{display:flex;flex-direction:column;gap:10px}.unit-card h3{font-size:22px;line-height:1.3;overflow-wrap:anywhere}
+.unit-card .controls{margin-top:auto}.unit-badge{display:inline-block;align-self:flex-start;background:#e7f2ff;color:var(--dark);border-radius:7px;padding:4px 10px;font-size:12px;font-weight:700}
+.platform-card{margin-bottom:16px}.platform-card h3{margin-bottom:10px}.platform-card p{margin:6px 0}
+.platform-card li{margin:4px 0}.platform-card ul{padding-left:21px}
+.platform-heading{margin:0 0 16px}.platform-heading h2{font-size:30px;line-height:1.3}.platform-heading p{color:var(--muted)}
+.stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}.stat-grid .stat{background:#fff;border:1px solid var(--line);padding:18px;border-radius:12px}
+.stat-grid .stat b{display:block;font-size:28px;color:var(--dark)}.stat-grid .stat span{font-size:13px;color:var(--muted)}
+.progress-line{height:7px;background:#dfebf7;border-radius:20px;overflow:hidden}.progress-line span{display:block;height:100%;background:var(--blue)}
+.platform-actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.guide-step{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.guide-step:last-child{border-bottom:0}.guide-step b{color:var(--dark)}.platform-note{font-size:13px;color:var(--muted);margin:12px 0}
+.platform-review{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;border-top:1px solid var(--line);padding:12px 0}
+@media(max-width:650px){.unit-grid{grid-template-columns:1fr}.stat-grid{gap:6px}.stat-grid .stat{padding:10px}.stat-grid .stat b{font-size:22px}.stat-grid .stat span{font-size:11px}.unit-card,.platform-card{padding:15px}.guide-step{grid-template-columns:1fr;gap:2px}.platform-nav button{font-size:13px;padding:7px 10px}.platform-review button{padding:6px 9px}}
+
+@media(max-width:650px){
+.top{min-width:0}.top>*,#unitPickerLabel{max-width:100%;min-width:0}
+#unitPicker{max-width:100%;width:100%;min-width:0;font-size:12px}
+.workspace>*,.panel,.task,.reading{min-width:0}
+}
+
+.report-open>header,.report-open>.platform-nav,.report-open>#platform,.report-open>#lessonShell{display:none!important}
+.report-view{max-width:920px;margin:24px auto;padding:0 16px 28px}
+.report-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.report-toolbar p{font-size:13px;color:#61758a}
+.report-paper{background:white;border:1px solid #d8e5f1;border-radius:12px;padding:clamp(17px,4vw,38px);color:#253a50}
+.report-kicker{font-size:11px;letter-spacing:.12em;color:#1956a0;font-weight:700}
+.report-paper h1{font-size:32px;line-height:1.15;margin:10px 0}
+.report-subtitle{font-size:16px;color:#526980;margin-bottom:5px}
+.report-date,.report-note{font-size:12px;color:#526980;margin:8px 0 12px}
+.report-paper .stat-grid{margin:18px 0 12px}
+.report-unit{border-top:2px solid #d6e5f5;padding-top:16px;margin-top:20px}
+.report-unit h2{font-size:19px;line-height:1.3}
+.report-summary{font-size:13px;font-weight:600;color:#1956a0;margin:7px 0 12px}
+.report-entry{border-top:1px solid #d8e5f1;padding:10px 0}
+.report-entry h3{font-size:14px;line-height:1.4}
+.report-status{font-size:12px;color:#526980;margin:4px 0}
+.report-response{font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
+@media print{
+ @page{size:A4;margin:15mm}
+ body.report-open{background:white!important;color:#172d40;font:11pt/1.45 Arial,sans-serif}
+ body.report-open>header,body.report-open>.platform-nav,body.report-open>#platform,body.report-open>#lessonShell,.report-toolbar{display:none!important}
+ body.report-open #reportView{display:block!important;max-width:none;margin:0;padding:0}
+ .report-paper{border:0;border-radius:0;padding:0;box-shadow:none}
+ .report-paper h1{font-size:24pt}.report-unit h2{font-size:14pt}.report-unit{padding-top:10px;margin-top:12px}.report-entry{padding:7px 0}.report-paper .report-note{margin:6px 0 8px}.report-paper .report-summary{margin:5px 0 8px}
+ .report-paper .stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));break-inside:avoid}
+ .report-paper .stat-grid .stat{border:1px solid #aebbc8;padding:10px}
+ .report-entry h3,.report-unit h2,.report-status{break-after:avoid}
+ .report-entry{break-inside:avoid-page}
+ .report-response{orphans:3;widows:3}
+}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="brand"><div class="mark" aria-hidden="true"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5C8 2 4 3 3 4v15c3-1 6-1 9 2 3-3 6-3 9-2V4c-1-1-5-2-9 1Z"/><path d="M12 5v16M6 8h3M6 12h3M15 8h3M15 12h3"/></svg></div><div><h1>Deep Reading Lab</h1><div class="small" id="brandSubtitle"></div></div></div><label id="unitPickerLabel" class="small hidden">Lesson <select id="unitPicker" aria-label="Choose lesson"></select></label><div class="topprogress"><div class="small" id="progress"></div><div class="bar"><span id="progressbar"></span></div></div></div></header>
+<nav class="platform-nav" aria-label="Platform navigation"><button id="homeNav">Home</button><button id="learningNav">My Learning</button><button id="guideNav">Teacher's Guide</button></nav>
+<main id="platform" class="shell"></main>
+<main class="shell hidden" id="lessonShell">
+<div class="titleline"><div><div class="eyebrow" id="unitName"></div><h2 id="title"></h2><div class="small" id="genreName"></div></div><span class="time" id="lessonTime"></span></div>
+<nav id="steps" class="steps" aria-label="Lesson steps"></nav>
+<div class="workspace">
+<section class="panel" aria-label="Reading panel"><div class="panelhead"><h3>Reading passage</h3><div class="reader-tools"><button id="minus" aria-label="Decrease reading text size">A−</button><button id="plus" aria-label="Increase reading text size">A+</button><button id="original" class="hidden">Original</button><button id="clozeview" class="hidden">Gap view</button></div></div><div id="passage" class="reading" aria-label="Reading passage"></div></section>
+<section class="panel" aria-label="Activity panel"><div class="panelhead"><h3 id="sectiontitle"></h3><span class="small" id="sectioncount"></span></div><div id="task" class="task"></div></section>
+</div>
+<footer><span id="sourceLabel"></span><span id="storageStatus" role="status"></span></footer>
+</main>
+<main id="reportView" class="report-view hidden" aria-label="Learning report preview">
+<div class="report-toolbar"><button id="closeReport">← Back to learning</button><button class="primary" id="printReport">Print / Save PDF</button><p>Choose “Save as PDF” in the print dialog, or select a printer.</p></div>
+<div id="reportBody" class="report-paper"></div></main>
+<script type="application/json" id="lesson-data">__LESSON_DATA__</script>
+<script>
+"use strict";
+const units=JSON.parse(document.getElementById("lesson-data").textContent), $=id=>document.getElementById(id); let unit=units[0];
+const N=(tag,text,cls)=>{let el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el};
+const B=(text,fn,cls)=>{let b=N("button",text,cls);b.type="button";b.addEventListener("click",fn);return b};
+const stageNames=["Predict","Read & Map","Language Focus","Apply","Review"];
+let stages,allGaps,counts;
+const byId=id=>unit.tasks.find(t=>t.id===id);
+const gapNo=t=>allGaps.indexOf(t)+1;
+function configure(){
+ stages=stageNames.map((name,i)=>[String(i),name,unit.presentation.minutes[i]+" min"]);
+ allGaps=unit.tasks.filter(t=>t.kind==="cloze").sort((a,b)=>unit.paragraphs.findIndex(p=>p.id===a.paragraph)-unit.paragraphs.findIndex(p=>p.id===b.paragraph)||a.start-b.start);
+ counts=[...unit.presentation.stages.map(s=>s.length),1];
+}
+const currentSlot=()=>unit.presentation.stages[stage]?.[sub];
+let topicIndex=0;let stage=0,sub=0,mode="all",original=false,linked=[],font=17,records={},storageOK=true,visibleDetails=new Set(),visibleAnswers=new Set(),regularReveal=false,gapBatchMessage="";
+const key=()=>`deep-reading-lab:classroom:${unit.id}:${unit.revision}`;
+const norm=v=>String(v??"").trim().replace(/\s+/g," ").toLowerCase();
+const cache=new Map(), positions=new Map();
+const storageKey=u=>`deep-reading-lab:classroom:${u.id}:${u.revision}`;
+const positionKey=u=>storageKey(u)+":position";
+let storageOKGlobal=true;
+function probeStorage(){try{localStorage.setItem("drl-probe","1");localStorage.removeItem("drl-probe")}catch(e){storageOKGlobal=false}}
+function getRecords(u){let k=storageKey(u);if(cache.has(k))return cache.get(k);let x={};try{let raw=JSON.parse(localStorage.getItem(k)||"{}");if(raw&&typeof raw==="object"&&!Array.isArray(raw))x=raw}catch(e){storageOKGlobal=false}cache.set(k,x);return x}
+function load(){records=getRecords(unit);storageNote()}
+function storageNote(){$("storageStatus").textContent=storageOKGlobal?"Saved on this device · No data sent online":"Local storage unavailable · Export before closing"}
+function savePosition(){let k=positionKey(unit),v={stage,sub};positions.set(k,v);try{localStorage.setItem(k,JSON.stringify(v))}catch(e){storageOKGlobal=false}storageNote()}
+function getPosition(u){let k=positionKey(u),v=positions.get(k);if(!v){try{v=JSON.parse(localStorage.getItem(k)||"null")}catch(e){storageOKGlobal=false}}let s=v?.stage,i=v?.sub;if(!Number.isInteger(s)||s<0||s>4||!Number.isInteger(i)||i<0||i>=(s===4?1:u.presentation.stages[s].length))return {stage:0,sub:0};return v}
+function rec(t){return records["t:"+t.id]||(records["t:"+t.id]={value:null,attempts:0,first:null,latest:null,checked:false,saved:false,hints:0})}
+function done(t){let r=rec(t);return t.kind==="open"?r.saved:r.attempts>0}
+function persist(){cache.set(storageKey(unit),records);try{localStorage.setItem(storageKey(unit),JSON.stringify(records))}catch(e){storageOKGlobal=false}storageNote();progress()}
+function progress(){const n=unit.tasks.filter(done).length;$("progress").textContent=`${n} / ${unit.tasks.length} activities completed`;$("progressbar").style.width=`${100*n/unit.tasks.length}%`}
+function gaps(){return allGaps.filter(t=>mode==="all"||t.category===mode)}
+function isCloze(){return currentSlot()?.tasks.every(id=>byId(id).kind==="cloze")??false}
+function active(){return isCloze()?null:byId(currentSlot()?.tasks[0]);}
+function go(s,i=0){stage=s;sub=i;topicIndex=0;original=false;linked=[];gapBatchMessage="";visibleDetails.clear();visibleAnswers.clear();regularReveal=false;render();$("passage").scrollTop=0;savePosition()}
+function next(){if(sub<counts[stage]-1)go(stage,sub+1);else if(stage<4)go(stage+1)}
+function prev(){if(sub>0)go(stage,sub-1);else if(stage>0)go(stage-1,counts[stage-1]-1)}
+function nav(){let el=$("steps");el.replaceChildren();stages.forEach((s,i)=>{let b=B("",()=>go(i),"step");let text=N("div");text.append(N("span",s[1],"stitle"),N("span",s[2],"mins"));b.append(N("span",String(i+1).padStart(2,"0"),"num"),text);if(i===stage)b.setAttribute("aria-current","step");el.append(b)})}
+function setValue(t,value){let r=rec(t);r.value=value;r.checked=false;if(t.kind==="open")r.saved=false;persist()}
+function focusPara(ids){linked=ids;renderPassage();if(ids.length){let p=$("para-"+ids[0]),reader=$("passage");if(p)reader.scrollTop+=p.getBoundingClientRect().top-reader.getBoundingClientRect().top-12}}
+function focusGap(t){if(original){original=false;renderPassage()}let el=$("gap-"+t.id);if(el){let reader=$("passage");reader.scrollTop+=el.getBoundingClientRect().top-reader.getBoundingClientRect().top-50;el.focus({preventScroll:true})}}
+function renderPassage(){let panel=$("passage"),old=panel.scrollTop,t=active(),cl=isCloze(),ev=t?.kind==="evidence";panel.replaceChildren();$("original").classList.toggle("hidden",!cl);$("clozeview").classList.toggle("hidden",!cl);$("original").setAttribute("aria-pressed",String(original));$("clozeview").setAttribute("aria-pressed",String(!original));panel.style.setProperty("--reading-size",font+"px");let mast=N("div",undefined,"paperhead");mast.append(N("div",unit.presentation.masthead,"small"),N("h3",unit.title));panel.append(mast);
+if(stage===0){let box=N("div",undefined,"predictbox");const news=/\bnews report\b/i.test(unit.genre);box.append(N("strong",news?"Read the headline first.":"Read the title first."),N("p",news?"Predict the event. You will read the full report in the next step.":"Predict the topic. You will read the full text in the next step."));panel.append(box);return}
+for(let p of unit.paragraphs){let el=N("p",undefined,"para"+(linked.includes(p.id)?" linked":""));el.id="para-"+p.id;if(p.speaker){let speaker=N("strong",p.speaker,"small");speaker.style.display="block";el.append(speaker)}el.append(N("span",p.id.toUpperCase(),"pid"));let segments=cl&&!original?gaps().filter(x=>x.paragraph===p.id).map(x=>({start:x.start,end:x.end,task:x})):ev?t.candidates.filter(x=>x.paragraph===p.id).map(x=>({...x,candidate:true})):(t?.highlights||[]).filter(x=>x.paragraph===p.id).map(x=>({...x,highlight:true}));segments.sort((a,b)=>a.start-b.start);let pos=0;for(let s of segments){el.append(document.createTextNode(p.text.slice(pos,s.start)));if(s.task){let g=s.task,r=rec(g),wrap=N("span",undefined,"gapwrap"),label=N("label",`${gapNo(g)} · ${g.gapLabel||g.category}`,"glabel"),inp=N("input",undefined,"gap"+(r.checked?" "+(r.latest?"good":"bad"):""));inp.id="gap-"+g.id;label.htmlFor=inp.id;inp.type="text";inp.autocomplete="off";inp.spellcheck=false;inp.placeholder="…";inp.value=r.value??"";inp.setAttribute("aria-label",`Gap ${gapNo(g)} ${g.gapLabel||g.category}`);inp.addEventListener("input",()=>{setValue(g,inp.value);inp.classList.remove("good","bad");visibleDetails.delete(g.id);visibleAnswers.delete(g.id);gapBatchMessage="";updateGapRows()});inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();let gs=gaps(),i=gs.indexOf(g);if(i+1<gs.length)focusGap(gs[i+1]);else $("checkGaps")?.focus()}});wrap.append(label,inp);el.append(wrap)}else if(s.highlight){let mark=N("mark",s.quote,"text-highlight");mark.id="mark-"+p.id+"-"+s.start;el.append(mark)}else{let b=B(s.quote,()=>{setValue(t,s.id);renderPassage();updateEvidence(t)},"candidate"+(rec(t).value===s.id?" selected":""));b.setAttribute("aria-pressed",String(rec(t).value===s.id));el.append(b)}pos=s.end}el.append(document.createTextNode(p.text.slice(pos)));panel.append(el)}panel.scrollTop=old}
+function parseParas(value){
+  let s=String(value??"").trim().toLowerCase().replace(/paragraphs?|paras?\.?|p\.?|第|段/g,"").replace(/[–—－−~～至]/g,"-").replace(/\bto\b/g,"-").replace(/\band\b|[、，;；&]/g,",").trim();
+  s=s.replace(/\s*-\s*/g,"-").replace(/\s*,\s*/g,",").replace(/\s+/g,",");
+  if(!s||!/^([1-9]\d*(?:-[1-9]\d*)?)(?:,[1-9]\d*(?:-[1-9]\d*)?)*$/.test(s))return null;
+  let nums=[];for(let part of s.split(",")){let [a,b]=part.split("-").map(Number);if(a>unit.paragraphs.length||b>unit.paragraphs.length)return null;if(b===undefined)nums.push(a);else{if(a>b)return null;for(let n=a;n<=b;n++)nums.push(n)}}
+  return [...new Set(nums)].sort((a,b)=>a-b);
+}
+function sameParas(a,b){return a&&b&&a.length===b.length&&a.every((v,i)=>v===b[i])}
+function markReveal(t){let r=rec(t);r.answerViewed=true;if(t.kind!=="open"&&!r.attempts)r.revealedBeforeCheck=true}
+function evaluate(t){let r=rec(t),v=r.value,ok=false;if(t.kind==="choice"||t.kind==="evidence"){if(!v)return "Complete the response first.";ok=v===t.answer}else if(t.kind==="order"){ok=Array.isArray(v)&&JSON.stringify(v)===JSON.stringify(t.answer)}else if(t.kind==="match"){if(!Array.isArray(v)||v.some(x=>!x)||v.length!==t.pairs.length)return t.style==="paragraph-choices"?"Choose a topic sentence for every paragraph first.":"Complete every match first.";if(t.style==="paragraphs"){if(v.some(x=>!parseParas(x)))return "Enter paragraph numbers or ranges, such as 1 or 2–3.";ok=v.every((x,i)=>sameParas(parseParas(x),parseParas(t.pairs[i].right)))}else{if(t.style!=="paragraph-choices"&&new Set(v).size!==v.length)return "Use each answer only once.";ok=v.every((x,i)=>x===t.pairs[i].right)}}else if(t.kind==="cloze"){if(!norm(v))return "Fill in the gap first.";ok=t.answers.some(a=>norm(a)===norm(v))}else return "Open responses need human review.";r.attempts++;if(r.first===null)r.first=ok;r.latest=ok;r.checked=true;return null}
+function answerText(t){
+ if(t.kind==="choice")return t.answer;
+ if(t.kind==="order")return t.answer.join(" → ");
+ if(t.kind==="evidence")return t.candidates.find(c=>c.id===t.answer).quote;
+ if(t.kind==="match")return t.pairs.map(p=>p.left+" → "+p.right).join("\n");
+ return "";
+}
+function feedback(t){let f=$("feedback"),a=$("answerPanel"),toggle=$("revealRegular");if(!f)return;f.replaceChildren();let r=rec(t),open=t.kind==="open";
+ if(r.checked||r.saved){let good=open||r.latest;let box=N("div",undefined,"feedback "+(good?"good":"bad"));box.append(N("strong",open?"Saved for discussion":good?"Correct!":"Not quite. Review the answer and try again."));if(t.module==="warmup"&&r.saved)box.append(N("p",t.explanation));f.append(box)}
+ if(a){a.replaceChildren();if(regularReveal){let box=N("div",undefined,"solution");box.append(N("strong",open?"Model response / 参考表达":"Answer & explanation / 答案解析"));
+   if(!open){if(t.style==="paragraph-choices"){t.pairs.forEach(pair=>{box.append(N("p",pair.left+" — "+pair.right,"answerline"),N("p",pair.rationale))})}else{let lines=answerText(t).split("\n");lines.forEach(x=>box.append(N("p",x,"answerline")))}}
+   box.append(N("p",t.explanation));a.append(box);
+ }if(toggle){toggle.textContent=regularReveal?(open?"Hide model response":"Hide answer & explanation"):(open?"Show model response":"Show answer & explanation");toggle.setAttribute("aria-expanded",String(regularReveal))}}
+}
+function updateEvidence(t){let c=t.candidates.find(x=>x.id===rec(t).value);$("selectedEvidence").textContent=c?"Evidence selected.":"No evidence selected.";feedback(t)}
+function buildMatch(p,t){let r=rec(t);if(!Array.isArray(r.value))r.value=t.pairs.map(()=>"");
+ if(t.style==="paragraph-choices"){
+  p.append(N("p","Choose the sentence that best expresses the main idea of each paragraph.","stagelead"));
+  let tabs=N("div",undefined,"subnav"),current=Math.min(topicIndex,t.pairs.length-1);
+  t.pairs.forEach((pair,i)=>{
+    let b=B("P"+(i+1)+(r.value[i]?" ✓":""),()=>{topicIndex=i;renderTask();focusPara([pair.paragraph])});
+    b.setAttribute("aria-label","Topic sentence paragraph "+(i+1));
+    if(i===current)b.setAttribute("aria-current","step");tabs.append(b);
+  });
+  p.append(tabs);
+  let pair=t.pairs[current];
+  p.append(N("p",pair.left+" · "+r.value.filter(Boolean).length+" / "+t.pairs.length+" selected","small"));
+  for(let opt of pair.options){
+    let label=N("label",undefined,"option"),input=N("input");
+    input.type="radio";input.name="paragraph-topic";input.checked=r.value[current]===opt;
+    input.addEventListener("change",()=>{let a=[...r.value];a[current]=opt;setValue(t,a);renderTask()});
+    label.append(input,N("span",opt));p.append(label);
+  }
+  let c=N("div",undefined,"controls");
+  let back=B("Previous paragraph",()=>{topicIndex=current-1;renderTask();focusPara([t.pairs[topicIndex].paragraph])});back.disabled=current===0;
+  let next=B("Next paragraph",()=>{topicIndex=current+1;renderTask();focusPara([t.pairs[topicIndex].paragraph])});next.disabled=current===t.pairs.length-1;
+  c.append(back,next,B("View paragraph",()=>focusPara([pair.paragraph])));p.append(c);
+  if(t.note)p.append(N("p",t.note,"note"));
+  return;
+ }
+ if(t.style==="paragraphs"){
+  p.append(N("p","Write the paragraph number(s) for each part.","stagelead"));
+  let wrap=N("div",undefined,"structure-sheet"),defs=t.definitions||[];
+  t.pairs.forEach((pair,i)=>{let row=N("div",undefined,"structure-row"),label=N("div"),entry=N("div",undefined,"structure-entry");label.append(N("b",pair.left),N("small",defs[i]||""));
+   let input=N("input");input.type="text";input.autocomplete="off";input.placeholder="Paragraph(s)";input.value=r.value[i]||"";input.setAttribute("aria-label",pair.left+" paragraph numbers");
+   input.addEventListener("input",()=>{let a=[...r.value];a[i]=input.value;setValue(t,a);feedback(t)});
+   let view=B("View in text",()=>{let nums=parseParas(input.value);if(nums)focusPara(nums.map(n=>"p"+n));else{$("feedback").replaceChildren(N("div","Enter a paragraph number or range first.","hint"))}});
+   entry.append(input,view);row.append(label,entry);wrap.append(row)
+  });p.append(wrap,N("p","Use numbers or ranges. You can locate the paragraphs you have entered in the passage.","note"));return;
+ }
+ let wrap=N("div",undefined,"matchbox"),choices=t.pairs.map(x=>x.right).sort((a,b)=>a.localeCompare(b));
+ t.pairs.forEach((pair,i)=>{let row=N("div",undefined,"mrow");let mark=t.highlights?.find(x=>x.quote===pair.left);if(mark){let label=N("div");label.append(N("b",pair.left));let locate=B("View in text",()=>{let target=$("mark-"+mark.paragraph+"-"+mark.start),reader=$("passage");if(target){reader.scrollTop+=target.getBoundingClientRect().top-reader.getBoundingClientRect().top-60}},"locate-expression");locate.setAttribute("aria-label","View "+pair.left+" in text");label.append(locate);row.append(label)}else row.append(N("b",pair.left));let sel=N("select");sel.setAttribute("aria-label",pair.left);let o=N("option","Choose…");o.value="";sel.append(o);choices.forEach(v=>{let o=N("option",v);o.value=v;sel.append(o)});sel.value=r.value[i]||"";sel.addEventListener("change",()=>{let a=[...r.value];a[i]=sel.value;setValue(t,a);feedback(t)});row.append(sel);wrap.append(row)});p.append(wrap);if(t.note)p.append(N("p",t.note,"note"))
+}
+function regular(p,t){let r=rec(t);p.append(N("h2",t.prompt,"question"));if(t.kind==="choice"){for(let opt of t.options){let label=N("label",undefined,"option"),input=N("input");input.type="radio";input.name="choice";input.checked=r.value===opt;input.addEventListener("change",()=>{setValue(t,opt);feedback(t)});label.append(input,N("span",opt));p.append(label)}}else if(t.kind==="order"){
+if(!Array.isArray(r.value))r.value=[...t.items];
+r.value.forEach((item,i)=>{let row=N("div",undefined,"mrow"),label=N("span",(i+1)+". "+item),controls=N("div");for(let [symbol,d] of [["↑",-1],["↓",1]]){let b=B(symbol,()=>{let a=[...r.value];[a[i],a[i+d]]=[a[i+d],a[i]];setValue(t,a);renderTask()});b.disabled=i+d<0||i+d>=r.value.length;b.setAttribute("aria-label",(d<0?"Move up ":"Move down ")+(i+1));controls.append(b)}row.append(label,controls);p.append(row)})
+}else if(t.kind==="match"){buildMatch(p,t)}else if(t.kind==="evidence"){p.append(N("p","Choose a highlighted phrase in the text.","stagelead"));let v=N("p","", "hint");v.id="selectedEvidence";p.append(v);let c=t.candidates.find(x=>x.id===r.value);v.textContent=c?"Evidence selected.":"No evidence selected.";if(t.locate?.length)p.append(B(t.locateLabel||"Find in text",()=>focusPara(t.locate)))}else if(t.kind==="open"){
+if(t.facts?.length){let facts=N("div",undefined,"facts");t.facts.forEach(({left:a,right:b})=>{let f=N("div",undefined,"fact");f.append(N("b",a),N("span",b));facts.append(f)});p.append(facts)}
+if(t.scenario){let scenario=N("div",undefined,"scenario");scenario.append(N("b","Your task"),N("p",t.scenario));p.append(scenario)}
+if(t.evidence?.length&&stage!==0)p.append(B(t.locateLabel||"Find in text",()=>focusPara(t.evidence)));
+if(stage===0)p.append(N("p","Discuss with a partner. You can also write a short prediction.","stagelead"));
+let a=N("textarea",undefined,"draft");a.placeholder=t.placeholder||(t.module==="warmup"?"Optional notes…":"Write your response…");a.setAttribute("aria-label","Your response");a.value=r.value??"";a.addEventListener("input",()=>{setValue(t,a.value);feedback(t)});p.append(a);if(t.module!=="warmup"){let ul=N("ul",undefined,"rubric");t.rubric.forEach(x=>ul.append(N("li",x)));p.append(ul)}}
+let c=N("div",undefined,"controls");if(t.kind!=="open")c.append(B("Hint",()=>{r.hints++;persist();$("hint").textContent=t.hint;$("hint").classList.remove("hidden")}));
+if(t.kind==="open")c.append(B(t.module==="warmup"?"Mark discussed":"Save response",()=>{if(t.module!=="warmup"&&!norm(r.value)){$("feedback").replaceChildren(N("div","Write a response before saving.","hint"));return}r.saved=true;regularReveal=t.module!=="warmup";if(regularReveal)markReveal(t);persist();feedback(t)},"primary"));
+else c.append(B("Check answer",()=>{let error=evaluate(t);if(error){$("feedback").replaceChildren(N("div",error,"hint"));return}regularReveal=true;markReveal(t);persist();feedback(t)},"primary"));
+if(t.module!=="warmup"){let reveal=B(t.kind==="open"?"Show model response":"Show answer & explanation",()=>{regularReveal=!regularReveal;if(regularReveal){markReveal(t);persist()}feedback(t)});reveal.id="revealRegular";c.append(reveal)}
+p.append(c);let h=N("div",undefined,"hint hidden");h.id="hint";let f=N("div");f.id="feedback";f.setAttribute("aria-live","polite");let a=N("div");a.id="answerPanel";p.append(h,f,a);feedback(t)}
+function updateGapRows(){let container=$("gapRows");if(!container)return;container.replaceChildren();
+ for(let t of gaps()){let r=rec(t),row=N("div",undefined,"gaprow"),b=B(String(gapNo(t)),()=>focusGap(t),"gapnumber");b.setAttribute("aria-label",`Go to gap ${gapNo(t)}`);
+ let info=N("div");info.append(N("div",t.gapLabel,"gtype"),N("div","Paragraph "+t.paragraph.slice(1),"where"));
+ if(r.checked)info.append(N("span",r.latest?"Correct":"Review","status-text "+(r.latest?"good":"bad")));else if(visibleAnswers.has(t.id))info.append(N("span","Answer shown","status-text"));else if(norm(r.value))info.append(N("span","Filled","status-text"));
+ let st=N("div",undefined,"status"),hint=B(visibleDetails.has(t.id)?"Hide hint":"Hint",()=>{if(visibleDetails.has(t.id))visibleDetails.delete(t.id);else{r.hints++;persist();visibleDetails.add(t.id)}updateGapRows()});
+ hint.setAttribute("aria-expanded",String(visibleDetails.has(t.id)));hint.setAttribute("aria-label",`Hint for gap ${gapNo(t)}`);
+ let ans=B(visibleAnswers.has(t.id)?"Hide":"Answer",()=>{if(visibleAnswers.has(t.id))visibleAnswers.delete(t.id);else{visibleAnswers.add(t.id);markReveal(t);persist()}updateGapRows()});
+ ans.setAttribute("aria-expanded",String(visibleAnswers.has(t.id)));ans.setAttribute("aria-label",`Answer and explanation for gap ${gapNo(t)}`);
+ st.append(hint,ans);row.append(b,info,st);
+ if(visibleDetails.has(t.id)){let d=N("div",undefined,"gapdetail");d.append(N("strong","Hint / 提示"),N("p",t.hint));row.append(d)}
+ if(visibleAnswers.has(t.id)){let d=N("div",undefined,"gapdetail answer");d.append(N("strong","Answer: "+t.answers.join(" / ")),N("p",t.explanation));row.append(d)}
+ container.append(row)}
+ if($("gapStatus"))$("gapStatus").textContent=gapBatchMessage||`${gaps().filter(t=>norm(rec(t).value)).length} of ${gaps().length} gaps filled`;
+ if($("showAll")){$("showAll").textContent=gaps().every(t=>visibleAnswers.has(t.id))?"Hide answers & explanations":"Show answers & explanations";$("showAll").setAttribute("aria-expanded",String(gaps().every(t=>visibleAnswers.has(t.id))))}
+}
+function cloze(p){p.append(N("h2","Complete the gaps in the text.","question"),N("p","Use the word type, base word or Chinese clue. Work from top to bottom. Fill in a word or phrase.","stagelead"));
+ let m=N("div",undefined,"modebar");for(let [id,label] of [["all","All gaps"],["grammar","Grammar"],["reference","Pronouns"],["vocabulary","Vocabulary"]].filter(([id])=>id==="all"||allGaps.some(t=>t.category===id))){let b=B(label,()=>{mode=id;original=false;visibleDetails.clear();visibleAnswers.clear();gapBatchMessage="";renderPassage();renderTask();$("passage").scrollTop=0});b.setAttribute("aria-pressed",String(mode===id));m.append(b)}
+ p.append(m);let count=N("p","", "small");count.id="gapStatus";count.setAttribute("aria-live","polite");p.append(count);
+ let c=N("div",undefined,"controls");c.style.marginTop="8px";
+ let check=B("Check answers",()=>{let answered=gaps().filter(t=>norm(rec(t).value));if(!answered.length){gapBatchMessage="Fill in at least one gap first.";updateGapRows();return}let num=0;for(let t of answered){evaluate(t);if(rec(t).latest)num++;visibleAnswers.add(t.id);markReveal(t);visibleDetails.delete(t.id)}gapBatchMessage=`${num} / ${answered.length} correct · ${gaps().length-answered.length} unanswered`;persist();renderPassage();updateGapRows()},"primary");check.id="checkGaps";
+ let show=B("Show answers & explanations",()=>{if(gaps().every(t=>visibleAnswers.has(t.id)))for(let t of gaps())visibleAnswers.delete(t.id);else for(let t of gaps()){visibleAnswers.add(t.id);markReveal(t)}persist();updateGapRows()});show.id="showAll";c.append(check,show);p.append(c,N("p","Answers can be shown for teaching or review. Checking and revealing are separate.","note"));let list=N("div");list.id="gapRows";p.append(list);updateGapRows()
+}
+function review(p){p.append(N("h2","Review your learning","question"));let scored=unit.tasks.filter(t=>t.kind!=="open"),attempted=scored.filter(t=>rec(t).attempts),correct=attempted.filter(t=>rec(t).latest),pct=(a,b)=>b?Math.round(100*a/b)+"%":"—";let stats=N("div",undefined,"stats");for(let [v,l] of [[`${unit.tasks.filter(done).length}/${unit.tasks.length}`,"Completed"],[pct(attempted.filter(t=>rec(t).first).length,attempted.length),"First check"],[pct(correct.length,attempted.length),"Latest check"]]){let s=N("div",undefined,"stat");s.append(N("b",v),N("span",l));stats.append(s)}p.append(stats,N("p","Accuracy is based on checked tasks only. Answers may be viewed before checking. Writing is reviewed by your teacher.","note"),N("h3","Review list"));
+let wrong=attempted.filter(t=>!rec(t).latest);if(!wrong.length)p.append(N("p",attempted.length?"No unresolved errors in checked tasks.":"Complete activities to see review suggestions.","note"));
+for(let t of wrong){let r=N("div",undefined,"reviewrow"),label=t.kind==="cloze"?`Gap ${gapNo(t)} · ${t.gapLabel}`:t.prompt;r.append(N("span",label),B("Review",()=>{if(t.kind==="cloze"){mode="all";go(2,unit.presentation.stages[2].findIndex(s=>s.tasks.includes(t.id)));focusGap(t)}else {for(let i=0;i<unit.presentation.stages.length;i++){let j=unit.presentation.stages[i].findIndex(s=>s.tasks.includes(t.id));if(j>=0){go(i,j);break}}}}));p.append(r)}
+let c=N("div",undefined,"controls");c.append(B("Print / Save PDF",()=>openReport([unit]),"primary"),B("Reset lesson",()=>{if(confirm("Clear all saved responses for this lesson?")){records={};mode="all";persist();go(0)}}));p.append(c)}
+function renderTask(){let p=$("task");p.replaceChildren();$("sectiontitle").textContent=stages[stage][1];$("sectioncount").textContent=counts[stage]>1?`${sub+1} of ${counts[stage]}`:"";
+if(counts[stage]>1){let names=unit.presentation.stages[stage].map(s=>s.label);let n=N("div",undefined,"subnav");names.forEach((label,i)=>{let b=B(label,()=>go(stage,i));if(i===sub)b.setAttribute("aria-current","step");n.append(b)});p.append(n)}
+if(stage===4)review(p);else if(isCloze())cloze(p);else regular(p,active());
+let footer=N("div",undefined,"footercontrols");let back=B("← Back",prev);back.disabled=stage===0;footer.append(back);if(stage<4){let label=sub<counts[stage]-1?"Next activity →":`Next: ${stages[stage+1][1]} →`;footer.append(B(label,next,"primary"))}p.append(footer)}
+function render(){nav();progress();renderPassage();renderTask()}
+function metadata(){$("title").textContent=unit.title;$("brandSubtitle").textContent=unit.presentation.brand+" · Classroom edition";$("unitName").textContent=unit.unit;$("genreName").textContent="Reading · "+unit.genre;$("lessonTime").textContent=unit.presentation.minutes.reduce((a,b)=>a+b,0)+"-minute lesson";$("sourceLabel").textContent=unit.presentation.source}
+function switchUnit(i,resume=false){cache.set(storageKey(unit),records);unit=units[i];mode="all";configure();metadata();load();$("unitPicker").value=String(i);showView("lesson");let pos=resume?getPosition(unit):{stage:0,sub:0};go(pos.stage,pos.sub)}
+
+const pctAll=(a,b)=>b?Math.round(a/b*100)+"%":"—";
+function recordFor(u,t){return getRecords(u)["t:"+t.id]||{}}
+function metrics(u){let completed=0,checked=0,first=0,latest=0,wrong=[],revealed=0;for(let t of u.tasks){let r=recordFor(u,t);if(t.kind==="open"?r.saved:r.attempts>0)completed++;if(t.kind!=="open"&&r.attempts>0){checked++;if(r.first===true)first++;if(r.latest===true)latest++;else wrong.push(t)}if(t.kind!=="open"&&r.revealedBeforeCheck)revealed++}return {completed,total:u.tasks.length,checked,first,latest,wrong,revealed}}
+function totals(){return units.map(metrics).reduce((a,b)=>{for(let k of ["completed","total","checked","first","latest","revealed"])a[k]+=b[k];return a},{completed:0,total:0,checked:0,first:0,latest:0,revealed:0})}
+function statsBlock(m){let g=N("div",undefined,"stat-grid");for(let [label,value] of [["Completed",`${m.completed}/${m.total}`],["First check",pctAll(m.first,m.checked)],["Latest check",pctAll(m.latest,m.checked)]]){let x=N("div",undefined,"stat");x.append(N("b",value),N("span",label));g.append(x)}return g}
+function progressLine(m){let b=N("div",undefined,"progress-line"),s=N("span");s.style.width=(m.total?100*m.completed/m.total:0)+"%";b.append(s);return b}
+function heading(title,desc){let e=N("div",undefined,"platform-heading");e.append(N("h2",title),N("p",desc));return e}
+function listOf(items){let ul=N("ul");for(let item of items)ul.append(N("li",item));return ul}
+function card(title){let c=N("section",undefined,"platform-card");c.append(N("h3",title));return c}
+
+function reportResponse(t,r){
+ if(r.value===null||r.value===undefined||r.value==="")return "No written response.";
+ if(t.kind==="evidence")return t.candidates.find(c=>c.id===r.value)?.quote||String(r.value);
+ if(t.kind==="match"&&Array.isArray(r.value))return t.pairs.map((x,i)=>x.left+" — "+(r.value[i]||"Not answered")).join("\n");
+ if(t.kind==="order"&&Array.isArray(r.value))return r.value.map((x,i)=>(i+1)+". "+x).join("\n");
+ return String(r.value);
+}
+function openReport(selected){
+ const view=$("reportView"),body=$("reportBody");body.replaceChildren();
+ const multi=selected.length>1, summaries=selected.map(metrics);
+ const m=summaries.reduce((a,b)=>{for(let k of ["completed","total","checked","first","latest","revealed"])a[k]+=b[k];return a},{completed:0,total:0,checked:0,first:0,latest:0,revealed:0});
+ body.append(N("div","DEEP READING LAB · LEARNING RECORD","report-kicker"),N("h1",multi?"Learning Report":"Unit Learning Report"),N("p",multi?"All lessons":selected[0].unit+" · "+selected[0].title,"report-subtitle"),N("p","Generated: "+new Date().toLocaleString(),"report-date"),statsBlock(m),N("p",`${m.checked} objective activities checked · ${m.revealed} objective activities had answers viewed before the first check.`,"report-note"),N("p","Accuracy is based on checked objective activities only. Open responses require teacher review. Results describe this browser's learning records, not a formal test score.","report-note"));
+ for(const u of selected){
+  const x=metrics(u),sec=N("section",undefined,"report-unit");
+  sec.append(N("h2",u.unit),N("p",u.title,"report-subtitle"),N("p",`${x.completed}/${x.total} completed  ·  First check ${pctAll(x.first,x.checked)}  ·  Latest check ${pctAll(x.latest,x.checked)}`,"report-summary"));
+  const entries=u.tasks.filter(t=>{const r=recordFor(u,t);return r.attempts>0||r.saved||(t.kind==="open"&&typeof r.value==="string"&&r.value.trim())});
+  if(!entries.length)sec.append(N("p","No completed activities or written responses yet.","report-note"));
+  for(const t of entries){
+   const r=recordFor(u,t),row=N("article",undefined,"report-entry");
+   const label=t.kind==="cloze"?`${t.paragraph.toUpperCase()} · ${t.gapLabel||t.category}`:t.prompt;
+   row.append(N("h3",label));
+   if(t.kind==="open"){
+    row.append(N("p",r.saved?"Saved · Teacher / peer review":"Draft · Not marked complete","report-status"));
+   }else{
+    row.append(N("p",`First: ${r.first===true?"Correct":"Incorrect"} · Latest: ${r.latest===true?"Correct":"Incorrect"} · Checks: ${r.attempts}${r.revealedBeforeCheck?" · Answer viewed before first check":""}${r.checked===false?" · Response edited since latest check":""}`,"report-status"));
+   }
+   row.append(N("p",reportResponse(t,r),"report-response"));sec.append(row);
+  }
+  body.append(sec);
+ }
+ body.append(N("p","Private learning record. Share only with appropriate permission.","report-note"));
+ view.classList.remove("hidden");document.body.classList.add("report-open");window.scrollTo(0,0);$("closeReport").focus();
+}
+function closeReport(){document.body.classList.remove("report-open");$("reportView").classList.add("hidden");}
+$("closeReport").addEventListener("click",closeReport);
+let lastPrintAt=-Infinity;
+$("printReport").addEventListener("click",()=>{const now=performance.now();if(now-lastPrintAt<1000)return;lastPrintAt=now;window.print()});
+function openTask(i,t){switchUnit(i);for(let s=0;s<4;s++){let j=unit.presentation.stages[s].findIndex(x=>x.tasks.includes(t.id));if(j>=0){go(s,j);if(t.kind==="cloze"){mode="all";render();focusGap(t)}return}}}
+function homeCollectionLabel(){const labels=units.map(u=>u.presentation.collectionLabel);return labels[0]&&labels.every(x=>x===labels[0])?labels[0]:units.every(u=>u.source.status==="original")?"ORIGINAL TEXTS · DEMONSTRATION EDITION":"ENGLISH READING · CLASSROOM EDITION"}
+function homeView(el){let hero=N("section",undefined,"hero");hero.append(N("div",homeCollectionLabel(),"eyebrow"),N("h2","Read to understand. Learn to express."),N("p","A discourse-led reading lab for guided classroom learning, language exploration and independent review."));let controls=N("div",undefined,"platform-actions");controls.append(B("My Learning",()=>showView("learning"),"primary"),B("Teacher's Guide",()=>showView("guide")));hero.append(controls);el.append(hero);
+let g=N("div",undefined,"unit-grid");units.forEach((u,i)=>{let c=N("article",undefined,"unit-card"),m=metrics(u),pos=getPosition(u);c.append(N("span",u.unit,"unit-badge"),N("h3",u.title),N("p",u.presentation.brand+" · "+u.genre,"small"),progressLine(m),N("p",`${m.completed} / ${m.total} activities completed`,"small"));let a=N("div",undefined,"controls");a.append(B(m.completed||pos.stage||pos.sub?"Continue learning":"Start reading",()=>switchUnit(i,true),"primary"));c.append(a);g.append(c)});el.append(g)}
+function learningView(el){let m=totals();el.append(heading("My Learning","Your progress across all available lessons."),statsBlock(m),N("p",`${m.checked} objective activities checked; ${m.revealed} objective activities had answers viewed before checking. Percentages use checked activities only, not all available activities. Open responses are not automatically graded.`,"platform-note"));
+let g=N("div",undefined,"unit-grid");units.forEach((u,i)=>{let x=metrics(u),c=N("article",undefined,"unit-card");c.append(N("span",u.unit,"unit-badge"),N("h3",u.title),progressLine(x),N("p",`${x.completed}/${x.total} completed · First check ${pctAll(x.first,x.checked)} · Latest check ${pctAll(x.latest,x.checked)}`,"small"));let a=N("div",undefined,"controls");a.append(B("Continue learning",()=>switchUnit(i,true),"primary"),B("Unit review",()=>{switchUnit(i);go(4)}));c.append(a);g.append(c)});el.append(g);
+let review=card("Review mistakes");let count=0;units.forEach((u,i)=>{for(let t of metrics(u).wrong){count++;let row=N("div",undefined,"platform-review");row.append(N("span",u.unit+" · "+(t.kind==="cloze"?t.gapLabel+" — "+t.paragraph.toUpperCase():t.prompt)),B("Review",()=>openTask(i,t)));review.append(row)}});if(!count)review.append(N("p","No unresolved errors in checked activities.","small"));el.append(review);
+let actions=card("Learning records");actions.append(N("p",storageOKGlobal?"Records are saved in this browser on this device. They are not linked to an account.":"Browser storage is unavailable. Records are retained in this session only; export before closing.","small"),N("p","Printable reports include checked responses and writing drafts. Share only when appropriate. On shared devices, export and clear your records before leaving.","small"));let c=N("div",undefined,"platform-actions");c.append(B("Print / Save PDF",()=>openReport(units),"primary"),B("Clear all learning records",()=>{if(confirm("Clear all responses and progress for these lessons on this browser? Export first if needed.")){for(let u of units){cache.set(storageKey(u),{});positions.delete(positionKey(u));try{localStorage.removeItem(storageKey(u));localStorage.removeItem(positionKey(u))}catch(e){storageOKGlobal=false}}records=getRecords(unit);showView("learning")}}));actions.append(c);el.append(actions)}
+function guideView(el){el.append(heading("Teacher's Guide","A suggested implementation plan for new reading lessons, language practice and review."));
+let overview=card("Classroom implementation");overview.append(N("p","Teacher-led, student-centred learning. Use the lab for a guided new reading lesson, with independent practice and peer discussion. A full lesson bank may span two periods; not every activity must be completed in 45 minutes."),listOf(["Shared screen: teacher projects the text and prompts; students read the textbook, discuss and explain answers. The displayed record is demonstration data, not individual class data.","Individual devices: students work independently; teacher checks responses through observation, discussion or voluntarily exported reports. There is no live teacher dashboard.","After class: complete the remaining writing and practice, review mistakes and export records when appropriate."]));el.append(overview);
+for(let u of units){let g=u.presentation.guide,c=card(u.unit+" — "+u.title);c.append(N("p",u.presentation.brand+" · "+u.genre,"small"),N("h4","Learning objectives"),listOf(u.objectives));if(g){c.append(N("h4","Teaching focus and difficulties"),N("p",g.focus),N("h4","Core classroom activities"),listOf(g.core),N("h4","Optional / after-class activities"),listOf(g.optional),N("h4","Suggested lesson procedure"));g.steps.forEach((text,i)=>{let r=N("div",undefined,"guide-step");r.append(N("b",stageNames[i]+" · "+u.presentation.minutes[i]+" min"),N("span",text));c.append(r)})}else{c.append(N("h4","Suggested procedure"));stageNames.forEach((s,i)=>{let r=N("div",undefined,"guide-step");r.append(N("b",s+" · "+u.presentation.minutes[i]+" min"),N("span",i===4?"Review and reflect.":u.presentation.stages[i].map(x=>x.label).join(" · ")));c.append(r)})}el.append(c)}
+let assessment=card("Assessment and AI workflow");assessment.append(listOf(["Completed counts checked objective activities and saved open tasks. First check and Latest check use the same checked-objective denominator, not all tasks or proficiency.","An answer reveal alone does not count as a completed task. Review list shows unresolved latest-check errors. Open writing is saved for teacher or peer review using the task rubric.","Teacher workflow: read verified source → use English Reading Designer Skill 3.0 to generate structured data → teacher checks pedagogy, alternatives and source anchors → validate and build → test in a browser.","Student feedback is rule-based HTML/JavaScript, not a live AI tutor. No API, account, cloud sync, or class monitoring.","Use licensed/original texts for public hosting. Keep private textbook content and student records out of public repositories."]));el.append(assessment)}
+function showView(view){$("lessonShell").classList.toggle("hidden",view!=="lesson");$("platform").classList.toggle("hidden",view==="lesson");$("unitPickerLabel").classList.toggle("hidden",view!=="lesson"||units.length===1);document.querySelector(".topprogress").classList.toggle("hidden",view!=="lesson");for(let [id,v] of [["homeNav","home"],["learningNav","learning"],["guideNav","guide"]]){if(view===v)$(id).setAttribute("aria-current","page");else $(id).removeAttribute("aria-current")}if(view==="lesson")metadata();if(view!=="lesson"){$("brandSubtitle").textContent="Classroom edition · Skill 3.0";let el=$("platform");el.replaceChildren();({home:homeView,learning:learningView,guide:guideView}[view])(el)}window.scrollTo(0,0)}
+$("homeNav").addEventListener("click",()=>showView("home"));$("learningNav").addEventListener("click",()=>showView("learning"));$("guideNav").addEventListener("click",()=>showView("guide"));
+
+units.forEach((u,i)=>{let o=N("option",u.unit+" — "+u.title);o.value=i;$("unitPicker").append(o)});
+$("unitPickerLabel").classList.toggle("hidden",units.length===1);
+$("unitPicker").addEventListener("change",e=>switchUnit(Number(e.target.value)));
+configure();metadata();$("original").addEventListener("click",()=>{original=true;renderPassage()});$("clozeview").addEventListener("click",()=>{original=false;renderPassage()});$("minus").addEventListener("click",()=>{font=Math.max(15,font-1);renderPassage()});$("plus").addEventListener("click",()=>{font=Math.min(22,font+1);renderPassage()});probeStorage();load();render();showView("home");
+</script>
+</body>
+</html>
